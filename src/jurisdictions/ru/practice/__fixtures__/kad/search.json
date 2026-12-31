@@ -1,0 +1,35 @@
+{
+  "Result": {
+    "Page": 1,
+    "PageSize": 25,
+    "PagesCount": 1,
+    "TotalCount": 1,
+    "Items": [
+      {
+        "CaseId": "11111111-1111-4111-8111-111111111111",
+        "CaseNumber": "А40-12345/2025",
+        "CaseType": "Г",
+        "CaseName": "Спор о взыскании задолженности по договору аренды земельного участка",
+        "CourtName": "Арбитражный суд города Москвы",
+        "Judge": "Иванова А. С.",
+        "Date": "2025-02-03T00:00:00",
+        "Plaintiffs": {
+          "Count": 1,
+          "Participants": [
+            { "Name": "ООО «Истец»", "Inn": "7700000001", "Address": "г. Москва" }
+          ]
+        },
+        "Respondents": {
+          "Count": 1,
+          "Participants": [
+            { "Name": "ООО «Ответчик»", "Inn": "7700000002", "Address": "г. Москва" }
+          ]
+        },
+        "IsSimpleJustice": false
+      }
+    ]
+  },
+  "Message": "",
+  "Success": true,
+  "ServerDate": "2025-02-04T12:00:00"
+}

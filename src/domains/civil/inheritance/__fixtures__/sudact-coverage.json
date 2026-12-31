@@ -1,0 +1,70 @@
+{
+  "domain": "civil/inheritance",
+  "source": "sudact.ru, раздел «Гражданский кодекс» (data/sudact/docs.jsonl, документы без домена)",
+  "note": "Иски банков к наследственному имуществу (estate_debts.*) и установление факта принятия наследства (acceptance_fact.*) встречаются под темами nedostojnyj-naslednik, vosstanovlenie-sroka-prinyatiya-nasledstva, zloupotreblenie-pravom.",
+  "topics": {
+    "nedostojnyj-naslednik": {
+      "docs": 20,
+      "leaves": [
+        "unworthy_heir.intentional_acts",
+        "unworthy_heir.alimony_evasion",
+        "unworthy_heir.parental_rights",
+        "unworthy_heir.military_payments",
+        "unworthy_heir.not_proven",
+        "unworthy_heir.will_falsification"
+      ]
+    },
+    "osparivanie-zaveshaniya-priznanie-zaveshaniya-nede": {
+      "docs": 20,
+      "leaves": [
+        "will_contest.incapacity",
+        "will_contest.incapacity_unproven",
+        "will_contest.delusion_fraud",
+        "will_contest.form_violation",
+        "will_contest.forged_signature",
+        "will_contest.revocation",
+        "will_contest.interpretation",
+        "will_contest.limitation",
+        "will_contest.standing",
+        "will_contest.inheritance_contract"
+      ]
+    },
+    "vosstanovlenie-sroka-prinyatiya-nasledstva": {
+      "docs": 20,
+      "leaves": [
+        "term_restoration.restored",
+        "term_restoration.unaware_not_valid",
+        "term_restoration.late_filing",
+        "term_restoration.actual_acceptance",
+        "term_restoration.redistribution",
+        "acceptance_fact.actual_possession",
+        "acceptance_fact.ownership_recognized"
+      ]
+    },
+    "obshaya-sobstvennost-opredelenie-dolej-v-obshej-so": {
+      "docs": 19,
+      "leaves": [
+        "shares.determine_shares",
+        "shares.co_owners_use",
+        "shares.division",
+        "estate.spousal_share",
+        "estate.include_property"
+      ]
+    }
+  },
+  "excluded": {
+    "moralnyj-vred-i-ego-kompensaciya-vozmeshenie-moral": 43,
+    "zashita-delovoj-reputacii-yuridicheskogo-lica-zash": 20,
+    "po-avtorskomu-pravu": 20,
+    "po-cennym-bumagam": 20,
+    "opeka-i-popechitelstvo": 20,
+    "istochnik-povyshennoj-opasnosti": 4,
+    "po-lisheniyu-prav-za-obgon-vstrechku": 6,
+    "po-lisheniyu-prav-za-pyanku-upravlenie-ts-v-sostoy": 1,
+    "po-narusheniyam-pdd": 2,
+    "po-dtp-nevypolnenie-trebovanij-pri-dtp": 1,
+    "po-dtp-prichinenie-legkogo-ili-srednej-tyazhesti-v": 1,
+    "oskorblenie": 3,
+    "opeka-i-popechitelstvo2": 1
+  }
+}

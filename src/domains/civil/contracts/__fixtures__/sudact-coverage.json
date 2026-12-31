@@ -1,0 +1,328 @@
+{
+  "domain": "civil/contracts",
+  "source": "sudact.ru, раздел «Гражданский кодекс» (data/sudact/docs.jsonl, документы без домена)",
+  "note": "Метки тем sudact шумные: решение размечено несколькими темами, часть тем содержит ДТП, потребительские и административные дела. Листья — сценарии, которые встречаются в выборке под темой.",
+  "topics": {
+    "zloupotreblenie-pravom": {
+      "docs": 84,
+      "leaves": [
+        "abuse_of_right.claim_barred",
+        "abuse_of_right.transaction_void",
+        "abuse_of_right.not_proven",
+        "abuse_of_right.bank_or_lender",
+        "invalidity.estoppel"
+      ]
+    },
+    "upushennaya-vygoda": {
+      "docs": 50,
+      "leaves": [
+        "damages.lost_profit_denied",
+        "damages.lost_profit_granted",
+        "damages.causation_unproven"
+      ]
+    },
+    "priznanie-dogovora-nezaklyuchennym": {
+      "docs": 48,
+      "leaves": [
+        "non_conclusion.essential_terms",
+        "non_conclusion.performance_accepted",
+        "non_conclusion.remote_signing",
+        "non_conclusion.form_not_observed",
+        "credit.debt_recovery",
+        "loan.microfinance"
+      ]
+    },
+    "po-kreditam-po-kreditnym-dogovoram-banki-bankovski": {
+      "docs": 44,
+      "leaves": [
+        "credit.debt_recovery",
+        "credit.assignee",
+        "credit.limitation_partial",
+        "credit.limitation_denied",
+        "credit.penalty_reduced",
+        "credit.fraud_invalid",
+        "credit.fraud_rejected",
+        "credit.termination"
+      ]
+    },
+    "priznanie-sdelki-nedejstvitelnoj": {
+      "docs": 43,
+      "leaves": [
+        "invalidity.sham",
+        "invalidity.sham_rejected",
+        "invalidity.creditor_evasion",
+        "invalidity.disguised",
+        "invalidity.incapacity",
+        "invalidity.incapacity_unproven",
+        "invalidity.delusion",
+        "invalidity.fraud_duress",
+        "invalidity.no_consent",
+        "invalidity.authority_exceeded",
+        "invalidity.forged_signature",
+        "invalidity.illegal",
+        "invalidity.limitation",
+        "invalidity.estoppel",
+        "invalidity.consequences",
+        "credit.fraud_invalid"
+      ]
+    },
+    "priznanie-dogovora-kupli-prodazhi-nedejstvitelnym": {
+      "docs": 31,
+      "leaves": [
+        "invalidity.sham",
+        "invalidity.sham_rejected",
+        "invalidity.creditor_evasion",
+        "invalidity.incapacity",
+        "invalidity.incapacity_unproven",
+        "invalidity.fraud_duress",
+        "invalidity.no_consent",
+        "invalidity.forged_signature",
+        "invalidity.consequences",
+        "vindication.bona_fide"
+      ]
+    },
+    "po-dogovoru-podryada": {
+      "docs": 30,
+      "leaves": [
+        "contract_work.advance_return",
+        "contract_work.payment",
+        "contract_work.defects",
+        "contract_work.delay_penalty",
+        "contract_work.scope_unproven"
+      ]
+    },
+    "neosnovatelnoe-obogashenie-vzyskanie-neosnovatelno": {
+      "docs": 29,
+      "leaves": [
+        "unjust_enrichment.mistaken_transfer",
+        "unjust_enrichment.fraud_victim",
+        "unjust_enrichment.no_return_1109",
+        "unjust_enrichment.failed_contract",
+        "unjust_enrichment.property_use",
+        "unjust_enrichment.social_payments",
+        "unjust_enrichment.alternative_relations"
+      ]
+    },
+    "iskovaya-davnost-po-srokam-davnosti": {
+      "docs": 25,
+      "leaves": [
+        "limitation.applied_full",
+        "limitation.periodic_partial",
+        "limitation.start_awareness",
+        "limitation.interruption",
+        "limitation.restoration",
+        "limitation.not_applicable",
+        "credit.limitation_partial",
+        "invalidity.limitation"
+      ]
+    },
+    "predvaritelnyj-dogovor": {
+      "docs": 22,
+      "leaves": [
+        "preliminary.compel_main_contract",
+        "preliminary.obligations_expired",
+        "preliminary.requalified_sale",
+        "preliminary.investment"
+      ]
+    },
+    "priznanie-dogovora-dareniya-nedejstvitelnym": {
+      "docs": 20,
+      "leaves": [
+        "gift.invalid",
+        "invalidity.delusion",
+        "invalidity.incapacity",
+        "invalidity.disguised",
+        "invalidity.preemptive_right"
+      ]
+    },
+    "po-dogovoru-postavki": {
+      "docs": 20,
+      "leaves": [
+        "supply.payment_debt",
+        "supply.prepayment_return",
+        "supply.quality",
+        "supply.qualification"
+      ]
+    },
+    "po-dogovoru-arendy": {
+      "docs": 20,
+      "leaves": [
+        "lease.rent_debt",
+        "lease.public_property",
+        "lease.return_and_holdover",
+        "lease.termination",
+        "lease.free_use"
+      ]
+    },
+    "dogovor-renty": {
+      "docs": 20,
+      "leaves": [
+        "annuity.termination_breach",
+        "annuity.breach_unproven",
+        "annuity.heirs_claim",
+        "annuity.perpetual_buyout"
+      ]
+    },
+    "po-stroitelnomu-podryadu": {
+      "docs": 20,
+      "leaves": [
+        "construction.house_defects",
+        "construction.extra_works",
+        "construction.delay_termination",
+        "construction.acceptance"
+      ]
+    },
+    "dolg-po-raspiske-po-dogovoru-zajma": {
+      "docs": 20,
+      "leaves": [
+        "loan.receipt_recovery",
+        "loan.interest",
+        "loan.usurious_interest",
+        "loan.not_a_loan",
+        "loan.no_money",
+        "loan.foreign_currency",
+        "loan.microfinance"
+      ]
+    },
+    "vzyskanie-ubytkov": {
+      "docs": 20,
+      "leaves": [
+        "damages.contract_breach",
+        "damages.authority",
+        "damages.property_tort",
+        "damages.causation_unproven"
+      ]
+    },
+    "poruchitelstvo": {
+      "docs": 20,
+      "leaves": [
+        "surety.joint_recovery",
+        "surety.terminated",
+        "surety.recourse"
+      ]
+    },
+    "po-dogovoru-kupli-prodazhi-dogovor-kupli-prodazhi-": {
+      "docs": 20,
+      "leaves": [
+        "sale.non_payment_termination",
+        "sale.registration_transfer",
+        "sale.defects_private",
+        "sale.eviction_by_third_party",
+        "sale.price_payment"
+      ]
+    },
+    "po-dogovoru-dareniya": {
+      "docs": 20,
+      "leaves": [
+        "gift.revocation",
+        "gift.revocation_rejected",
+        "gift.recognized_concluded",
+        "gift.invalid"
+      ]
+    },
+    "mnimye-sdelki": {
+      "docs": 20,
+      "leaves": [
+        "invalidity.sham",
+        "invalidity.sham_rejected",
+        "invalidity.creditor_evasion",
+        "abuse_of_right.transaction_void"
+      ]
+    },
+    "zadatok": {
+      "docs": 20,
+      "leaves": [
+        "deposit.double_amount",
+        "deposit.retained",
+        "deposit.advance_single",
+        "deposit.no_fault_return"
+      ]
+    },
+    "po-zalogu-po-dogovoru-zaloga": {
+      "docs": 20,
+      "leaves": [
+        "pledge.foreclosure_vehicle",
+        "pledge.foreclosure_real_estate",
+        "pledge.insignificant_breach",
+        "pledge.bona_fide_buyer"
+      ]
+    },
+    "umenshenie-neustojki": {
+      "docs": 20,
+      "leaves": [
+        "penalty.reduced_333",
+        "penalty.not_reduced",
+        "penalty.floor_395",
+        "penalty.moratorium",
+        "penalty.contractual_validity",
+        "credit.penalty_reduced"
+      ]
+    },
+    "pritvornaya-sdelka": {
+      "docs": 20,
+      "leaves": [
+        "invalidity.disguised",
+        "invalidity.preemptive_right"
+      ]
+    },
+    "priznanie-dogovora-nedejstvitelnym": {
+      "docs": 20,
+      "leaves": [
+        "invalidity.sham",
+        "invalidity.disguised",
+        "invalidity.incapacity",
+        "invalidity.delusion",
+        "invalidity.fraud_duress",
+        "invalidity.illegal",
+        "invalidity.consequences",
+        "credit.fraud_invalid",
+        "power_of_attorney.invalid"
+      ]
+    },
+    "po-doverennosti": {
+      "docs": 19,
+      "leaves": [
+        "power_of_attorney.agent_money",
+        "power_of_attorney.revoked_or_expired",
+        "power_of_attorney.invalid",
+        "power_of_attorney.exceeded"
+      ]
+    },
+    "dobrosovestnyj-priobretatel": {
+      "docs": 19,
+      "leaves": [
+        "vindication.involuntary_loss",
+        "vindication.bona_fide",
+        "vindication.gratuitous",
+        "vindication.public_owner",
+        "vindication.movable",
+        "pledge.bona_fide_buyer"
+      ]
+    },
+    "vozmeshenie-ubytkov": {
+      "docs": 19,
+      "leaves": [
+        "damages.contract_breach",
+        "damages.replacement_deal",
+        "damages.authority",
+        "damages.property_tort",
+        "damages.causation_unproven"
+      ]
+    }
+  },
+  "excluded": {
+    "moralnyj-vred-i-ego-kompensaciya-vozmeshenie-moral": 43,
+    "zashita-delovoj-reputacii-yuridicheskogo-lica-zash": 20,
+    "po-avtorskomu-pravu": 20,
+    "po-cennym-bumagam": 20,
+    "opeka-i-popechitelstvo": 20,
+    "istochnik-povyshennoj-opasnosti": 4,
+    "po-lisheniyu-prav-za-obgon-vstrechku": 6,
+    "po-lisheniyu-prav-za-pyanku-upravlenie-ts-v-sostoy": 1,
+    "po-narusheniyam-pdd": 2,
+    "po-dtp-nevypolnenie-trebovanij-pri-dtp": 1,
+    "po-dtp-prichinenie-legkogo-ili-srednej-tyazhesti-v": 1,
+    "oskorblenie": 3,
+    "opeka-i-popechitelstvo2": 1
+  }
+}

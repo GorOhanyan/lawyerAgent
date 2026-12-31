@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lawyerai.local/eval/golden/schema.json",
+  "title": "Золотой набор вопросов (один файл = одно направление)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "jurisdiction",
+    "domain",
+    "questions"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": [
+        "ru"
+      ]
+    },
+    "domain": {
+      "$ref": "#/$defs/domain"
+    },
+    "description": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "domain": {
+      "type": "string",
+      "enum": [
+        "civil/land",
+        "civil/housing",
+        "civil/consumer"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "nullableDate": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "provision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "act",
+        "article",
+        "part",
+        "valid_from",
+        "valid_to",
+        "confidence"
+      ],
+      "properties": {
+        "act": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "article": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null — норма-акт целиком (например, постановление Правительства)"
+        },
+        "part": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_from": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "valid_to": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "need_check": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "courtPosition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "title",
+        "number",
+        "date",
+        "summary",
+        "confidence"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "plenum",
+            "presidium_review",
+            "sc_ruling",
+            "cc_ruling",
+            "other"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "number": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date": {
+          "$ref": "#/$defs/nullableDate"
+        },
+        "point": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "need_check": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "typical_outcomes",
+        "key_factors",
+        "frequency"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^s\\d+$"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "description": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "typical_outcomes": {
+          "$ref": "#/$defs/stringList"
+        },
+        "key_factors": {
+          "$ref": "#/$defs/stringList"
+        },
+        "frequency": {
+          "type": "string",
+          "enum": [
+            "common",
+            "uncommon",
+            "rare"
+          ]
+        },
+        "need_check": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewed_by": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/date"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "domain",
+        "status",
+        "title",
+        "query",
+        "applicable_provisions",
+        "supreme_court_positions",
+        "expected_scenarios",
+        "must_mention",
+        "known_pitfalls"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(land|housing|consumer)-\\d{3}$"
+        },
+        "domain": {
+          "$ref": "#/$defs/domain"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "lawyer_reviewed"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "query": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "applicable_provisions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/provision"
+          }
+        },
+        "supreme_court_positions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/courtPosition"
+          }
+        },
+        "expected_scenarios": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/scenario"
+          }
+        },
+        "must_mention": {
+          "$ref": "#/$defs/stringList"
+        },
+        "known_pitfalls": {
+          "$ref": "#/$defs/stringList"
+        },
+        "reference_stats": {
+          "description": "Эталонные доли исходов. Заполняется после сбора корпуса (не вручную в черновике).",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "relevant_case_ids": {
+          "description": "Метки юриста для eval: id решений из базы, которые должен найти поиск.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "case_outcomes": {
+          "description": "Метки юриста для eval: id решения → код исхода.",
+          "type": "object"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "lawyer_reviewed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "review"
+        ],
+        "properties": {
+          "review": {
+            "required": [
+              "reviewed_by",
+              "reviewed_at"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

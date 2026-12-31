@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * «Аналитическая записка»: тёплая бумага, чернила, один синий акцент.
+ * Поверхности почти нейтральные; цвет живёт в полосах долей и в подсветке цитат.
+ */
+:root {
+  --background: #f6f4ef;
+  --surface: #fdfcf9;
+  --raised: #eeebe4;
+  --foreground: #1d1c19;
+  --secondary: #54514a;
+  --muted-foreground: #6f6b63;
+  --border: rgb(29 28 25 / 0.11);
+  --border-strong: rgb(29 28 25 / 0.2);
+  --primary: #23406f;
+  --primary-hover: #1b3359;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgb(35 64 111 / 0.14);
+  --highlight: #f4e3a6;
+  --warning: #f5ebd0;
+  --warning-foreground: #634810;
+  --danger: #b3261e;
+  --ok: #2f6b3f;
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-highlight: var(--highlight);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "PT Serif", "PT Serif Fallback", Georgia, "Times New Roman", serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern";
+}
+
+::selection {
+  background: var(--highlight);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+mark {
+  background: var(--highlight);
+  color: inherit;
+  border-radius: 2px;
+}
+
+/* Текст справки и решений: книжный набор */
+.prose-doc {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--foreground);
+  hyphens: auto;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  details > * {
+    display: block !important;
+  }
+  :root {
+    --background: #ffffff;
+    --surface: #ffffff;
+  }
+  body {
+    font-size: 11pt;
+  }
+  .print-plain {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}

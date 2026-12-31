@@ -1,0 +1,154 @@
+[
+  {
+    "id": "Wd5JtqM1rFy6",
+    "url": "https://sudact.ru/regular/doc/Wd5JtqM1rFy6/",
+    "sudact_topics": ["osparivanie-zaveshaniya-priznanie-zaveshaniya-nede"],
+    "outcome": "denied",
+    "extraction": {
+      "topics": ["will_contest.delusion_fraud"],
+      "summary": "Двоюродная сестра наследодателя оспаривала завещание квартиры в пользу знакомого, ссылаясь на заблуждение и обман завещателя под его влиянием. Суд отказал: заблуждение не доказано, нотариус проверил дееспособность, завещатель прошла психиатрическое освидетельствование и ранее сама отменила завещание в пользу истца.",
+      "claims": ["признать недействительным завещание в пользу ответчика в отношении квартиры"],
+      "factors": [
+        {
+          "factor": "notary_capacity_check",
+          "label": null,
+          "direction": "contra",
+          "quote": "При составлении завещания от ДД.ММ.ГГГГ нотариусом ФИО8 были разъяснены правовые последствия совершаемой сделки, личность завещателя установлена, ее дееспособность проверена."
+        },
+        {
+          "factor": "medical_records",
+          "label": "Справка о добровольном психиатрическом освидетельствовании",
+          "direction": "contra",
+          "quote": "прошла добровольное психиатрическое освидетельствование, на момент осмотра может адекватно оценивать происходящее"
+        },
+        {
+          "factor": "undue_influence",
+          "label": null,
+          "direction": "contra",
+          "quote": "истцом в нарушение ст. 56 Гражданского процессуального кодекса РФ не представлено надлежащих доказательств наличия заблуждения со стороны наследодателя при совершении завещания в пользу ответчика."
+        },
+        {
+          "factor": "witness_testimony",
+          "label": null,
+          "direction": "contra",
+          "quote": "Однако указанные факты правового значения для признания завещания недействительным не имеют."
+        }
+      ],
+      "provisions": [
+        {
+          "raw_ref": "ст. 1118 ГК РФ",
+          "act": "ГК РФ",
+          "article": "1118",
+          "part": null,
+          "item": null,
+          "quote": "Завещание может быть совершено гражданином, обладающим в момент его совершения дееспособностью в полном объеме (ст. 1118 ГК РФ)."
+        },
+        {
+          "raw_ref": "ст. 178 Гражданского кодекса РФ",
+          "act": "ГК РФ",
+          "article": "178",
+          "part": null,
+          "item": null,
+          "quote": "Положениями ст. 178 Гражданского кодекса РФ установлено, что сделка, совершенная под влиянием заблуждения, имеющего существенное значение"
+        },
+        {
+          "raw_ref": "ст. 1130 Гражданского кодекса РФ",
+          "act": "ГК РФ",
+          "article": "1130",
+          "part": null,
+          "item": null,
+          "quote": "В соответствии со ст. 1130 Гражданского кодекса РФ, завещатель вправе в любое время отменить или изменить завещание"
+        }
+      ],
+      "overturned": null,
+      "inheritance_basis": "will",
+      "claimant_relation": "other_relative",
+      "will_invalidity_ground": "delusion_178",
+      "posthumous_psychiatric_exam": null,
+      "exam_found_incapacity": null,
+      "handwriting_exam": null,
+      "criminal_sentence": false,
+      "valid_reason_for_delay": null,
+      "actual_acceptance_found": null,
+      "limitation_applied": null,
+      "estate_value_rub": null,
+      "claim_amount_rub": null,
+      "awarded_amount_rub": null
+    }
+  },
+  {
+    "id": "Ck9XgLp3NvTa",
+    "url": "https://sudact.ru/regular/doc/Ck9XgLp3NvTa/",
+    "sudact_topics": ["vosstanovlenie-sroka-prinyatiya-nasledstva"],
+    "outcome": "partially_granted",
+    "extraction": {
+      "topics": ["term_restoration.actual_acceptance", "acceptance_fact.ownership_recognized"],
+      "summary": "Сын наследодателя просил восстановить срок принятия наследства, признать его принявшим наследство и признать право на 3/8 доли квартиры по завещанию. Ответчики иск признали; суд признал истца фактически принявшим наследство и признал право собственности, а в восстановлении срока отказал: наследство принято фактически, уважительных причин пропуска нет.",
+      "claims": [
+        "восстановить пропущенный срок принятия наследства",
+        "признать принявшим наследство после смерти матери",
+        "признать право собственности на 3/8 доли в праве общей долевой собственности на квартиру"
+      ],
+      "factors": [
+        {
+          "factor": "actual_acceptance",
+          "label": null,
+          "direction": "pro",
+          "quote": "поскольку продолжал проживать в указанной квартире, 3/8 доли в праве общей долевой собственности на которую принадлежали ФИО1, нести бремя содержания данного имущества."
+        },
+        {
+          "factor": "claim_admitted",
+          "label": null,
+          "direction": "pro",
+          "quote": "Привлечённый судом к участию по делу в качестве соответчика ФИО3, участвуя в судебном заседании, в признал исковые требования"
+        },
+        {
+          "factor": "valid_reason_delay",
+          "label": "Уважительных причин пропуска срока нет",
+          "direction": "contra",
+          "quote": "В данном случае таких обстоятельств не имеется. Более того, на них не ссылается сам истец."
+        }
+      ],
+      "provisions": [
+        {
+          "raw_ref": "п.2 ст.1153 Гражданского кодекса Российской Федерации",
+          "act": "ГК РФ",
+          "article": "1153",
+          "part": null,
+          "item": "2",
+          "quote": "В силу п.2 ст.1153 Гражданского кодекса Российской Федерации признается, пока не доказано иное, что наследник принял наследство"
+        },
+        {
+          "raw_ref": "п. 1 ст. 1154 ГК РФ",
+          "act": "ГК РФ",
+          "article": "1154",
+          "part": null,
+          "item": "1",
+          "quote": "Согласно п. 1 ст. 1154 ГК РФ наследство может быть принято в течение шести месяцев со дня открытия наследства."
+        },
+        {
+          "raw_ref": "п.1 ст.1155 ГК РФ",
+          "act": "ГК РФ",
+          "article": "1155",
+          "part": null,
+          "item": "1",
+          "quote": "перечисленных в п.1 ст.1155 ГК РФ"
+        }
+      ],
+      "overturned": null,
+      "inheritance_basis": "will",
+      "claimant_relation": "child",
+      "will_invalidity_ground": null,
+      "posthumous_psychiatric_exam": null,
+      "exam_found_incapacity": null,
+      "handwriting_exam": null,
+      "criminal_sentence": null,
+      "valid_reason_for_delay": false,
+      "actual_acceptance_found": true,
+      "limitation_applied": null,
+      "estate_value_rub": null,
+      "claim_amount_rub": null,
+      "awarded_amount_rub": null
+    }
+  }
+]

@@ -1,0 +1,148 @@
+name: CI
+
+# No secrets on purpose: nothing here calls an LLM or any other paid service (tests use a mock provider).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+jobs:
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm typecheck
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm lint
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm test
+      - run: pnpm eval:golden
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+
+  migrations:
+    name: Migrations on Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: lawyerai
+          POSTGRES_PASSWORD: lawyerai
+          POSTGRES_DB: lawyerai
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lawyerai -d lawyerai"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      # Throwaway service container, not a secret.
+      DATABASE_URL: postgres://lawyerai:lawyerai@localhost:5432/lawyerai
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm db:migrate
+      # A second run must be a no-op.
+      - run: pnpm db:migrate
+
+  docker:
+    name: Docker image and compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Throwaway value for this run, not a secret.
+      SITE_PASSWORD: ci-only-password
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Settings of the stack
+        run: |
+          {
+            echo "APP_PASSWORD=$SITE_PASSWORD"
+            echo "RATE_LIMIT_REPORTS_PER_DAY=7"
+            echo "DATA_UID=$(id -u)"
+            echo "DATA_GID=$(id -g)"
+          } > .env
+      - run: docker compose build
+      # Returns after the migrations have finished: app and worker wait for them.
+      - run: docker compose up -d
+      - name: The app is healthy with a password set
+        run: |
+          for _ in $(seq 60); do
+            state=$(docker inspect -f '{{.State.Health.Status}}' "$(docker compose ps -q app)")
+            [ "$state" = healthy ] && break
+            sleep 3
+          done
+          [ "$state" = healthy ]
+          curl -fsS http://127.0.0.1:3000/api/health | grep '"db":"ok"'
+      - name: The password and the limits reach the app
+        run: |
+          code() { curl -s -o /dev/null -w '%{http_code}' -X POST -H 'content-type: application/json' -d '{}' "$@" http://127.0.0.1:3000/api/chat; }
+          [ "$(code)" = 401 ]
+          [ "$(code -H "authorization: Bearer $SITE_PASSWORD")" = 400 ]
+          [ "$(docker compose exec -T app printenv RATE_LIMIT_REPORTS_PER_DAY)" = 7 ]
+      - name: Nothing runs as root, the worker can write to ./data
+        run: |
+          [ "$(docker compose exec -T app id -u)" != 0 ]
+          [ "$(docker compose exec -T worker id -u)" != 0 ]
+          docker compose exec -T worker touch /app/data/ci-check
+          test -f data/ci-check
+          for _ in $(seq 20); do
+            docker compose logs worker | grep 'worker started' && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Logs
+        if: failure()
+        run: docker compose ps -a; docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v

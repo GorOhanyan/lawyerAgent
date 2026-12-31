@@ -1,0 +1,144 @@
+[
+  {
+    "id": "Qm7RkT2wLx9B",
+    "url": "https://sudact.ru/regular/doc/Qm7RkT2wLx9B/",
+    "sudact_topics": ["mnimye-sdelki", "pritvornaya-sdelka", "priznanie-dogovora-kupli-prodazhi-nedejstvitelnym"],
+    "outcome": "denied",
+    "extraction": {
+      "topics": ["invalidity.sham_rejected", "invalidity.incapacity_unproven", "invalidity.disguised"],
+      "summary": "Истец, не являющийся стороной сделки, оспаривал договор купли-продажи жилого дома и земельного участка между ответчиками как мнимую сделку и как сделку продавца, не способного понимать значение своих действий (продавцу 81 год). Суд отказал: неспособность продавца понимать значение действий не доказана, отсутствие расписки об оплате не делает договор недействительным.",
+      "claims": [
+        "признать недействительным договор купли-продажи жилого дома и земельного участка",
+        "применить последствия недействительности сделки"
+      ],
+      "factors": [
+        {
+          "factor": "transferor_health",
+          "label": null,
+          "direction": "contra",
+          "quote": "Так, истцом не доказано, что ответчик <ФИО>2 в момент совершения сделки не мог понимать значение своих действий или руководить ими."
+        },
+        {
+          "factor": "payment_proven",
+          "label": null,
+          "direction": "contra",
+          "quote": "Отсутствие расписки об осуществлении ответчиком <ФИО>3 оплаты по договору также не свидетельствует о недействительности такого договора."
+        },
+        {
+          "factor": "actual_performance",
+          "label": "Регистрация перехода права собственности к покупателю",
+          "direction": "neutral",
+          "quote": "Государственная регистрация перехода права собственности на жилой дом и земельный участок к ответчику <ФИО>3 произведена ДД.ММ.ГГГГ"
+        }
+      ],
+      "provisions": [
+        {
+          "raw_ref": "пункт 1 статьи 170 Гражданского кодекса Российской Федерации",
+          "act": "ГК РФ",
+          "article": "170",
+          "part": null,
+          "item": "1",
+          "quote": "В соответствии с пунктом 1 статьи 170 Гражданского кодекса Российской Федерации мнимая сделка, то есть сделка, совершенная лишь для вида, без намерения создать соответствующие ей правовые последствия, ничтожна."
+        },
+        {
+          "raw_ref": "пункт 1 статьи 177 Гражданского кодекса Российской Федерации",
+          "act": "ГК РФ",
+          "article": "177",
+          "part": null,
+          "item": "1",
+          "quote": "Согласно пункту 1 статьи 177 Гражданского кодекса Российской Федерации сделка, совершенная гражданином, хотя и дееспособным"
+        }
+      ],
+      "overturned": null,
+      "contract_type": "sale",
+      "claimant_type": "individual",
+      "defendant_type": "individual",
+      "invalidity_ground": "sham_170_1",
+      "written_contract": true,
+      "payment_proven": null,
+      "expert_examination": null,
+      "limitation_applied": null,
+      "penalty_reduced_art_333": null,
+      "interest_reduced_art_809": null,
+      "abuse_of_right_found": null,
+      "bona_fide_acquirer": null,
+      "claim_amount_rub": null,
+      "awarded_amount_rub": null
+    }
+  },
+  {
+    "id": "hB4nZcV8pKs3",
+    "url": "https://sudact.ru/regular/doc/hB4nZcV8pKs3/",
+    "sudact_topics": ["dolg-po-raspiske-po-dogovoru-zajma"],
+    "outcome": "granted",
+    "extraction": {
+      "topics": ["loan.receipt_recovery", "loan.interest", "loan.usurious_interest"],
+      "summary": "Займодавец взыскивал по расписке 100 000 руб. основного долга и 340 000 руб. процентов из расчёта 20% в месяц. Заочным решением иск удовлетворён полностью: доказательств возврата займа нет, проценты взысканы в заявленном размере без снижения по п. 5 ст. 809 ГК.",
+      "claims": [
+        "взыскать основной долг по расписке 100 000 руб.",
+        "взыскать проценты за пользование займом 340 000 руб."
+      ],
+      "factors": [
+        {
+          "factor": "written_form",
+          "label": null,
+          "direction": "pro",
+          "quote": "ДД.ММ.ГГГГ ФИО2 получил от ФИО1 денежные средства в размере 100 000 руб. (согласно расписке), сроком на 3 месяца"
+        },
+        {
+          "factor": "payment_proven",
+          "label": "Возврат займа не доказан",
+          "direction": "pro",
+          "quote": "Ответчик возражений против заявленной к взысканию истцом суммы задолженности не направил, доказательств погашения займа суду не представил."
+        },
+        {
+          "factor": "usurious_interest",
+          "label": null,
+          "direction": "pro",
+          "quote": "процентная ставка определенная распиской - 20% в месяц соответствует - 240 % годовых"
+        }
+      ],
+      "provisions": [
+        {
+          "raw_ref": "пункт 1 статьи 807 Гражданского кодекса Российской Федерации",
+          "act": "ГК РФ",
+          "article": "807",
+          "part": null,
+          "item": "1",
+          "quote": "В соответствии с пунктом 1 статьи 807 Гражданского кодекса Российской Федерации по договору займа одна сторона (заимодавец)"
+        },
+        {
+          "raw_ref": "ст. 808 ГК РФ",
+          "act": "ГК РФ",
+          "article": "808",
+          "part": null,
+          "item": null,
+          "quote": "В силу ст. 808 ГК РФ, договор займа между гражданами должен быть заключен в письменной форме"
+        },
+        {
+          "raw_ref": "пункт 1, 3 статьи 809 Гражданского кодекса Российской Федерации",
+          "act": "ГК РФ",
+          "article": "809",
+          "part": null,
+          "item": "1",
+          "quote": "В соответствии с пунктом 1, 3 статьи 809 Гражданского кодекса Российской Федерации"
+        }
+      ],
+      "overturned": null,
+      "contract_type": "loan",
+      "claimant_type": "individual",
+      "defendant_type": "individual",
+      "invalidity_ground": null,
+      "written_contract": true,
+      "payment_proven": true,
+      "expert_examination": null,
+      "limitation_applied": null,
+      "penalty_reduced_art_333": null,
+      "interest_reduced_art_809": false,
+      "abuse_of_right_found": null,
+      "bona_fide_acquirer": null,
+      "claim_amount_rub": 440000,
+      "awarded_amount_rub": 440000
+    }
+  }
+]

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+# Quote offsets are computed against these bytes: never convert them.
+**/__fixtures__/** -text
+**/fixtures/** -text
+pnpm-lock.yaml linguist-generated
+drizzle/meta/** linguist-generated
