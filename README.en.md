@@ -91,7 +91,7 @@ docker compose exec worker pnpm db:analyze       # statistics for the query plan
 
 The site is at http://localhost:3000. It listens on `127.0.0.1` only; before opening it to the network, read [Access and limits](#access-and-limits). If your user id is not 1000, set `DATA_UID` and `DATA_GID` in `.env`, otherwise the worker cannot write to `./data`.
 
-> The full `docker compose` stack with the database could not be checked by hand before publication. The CI job "Docker image and compose" checks it; it had not run before publication. If something does not start, please open an issue.
+> The CI job "Docker image and compose" builds the image and starts the `docker compose` stack with the database. If something does not start for you, please open an issue.
 
 To stop: `docker compose down` (the data stays in the volume; `-v` deletes it too).
 
