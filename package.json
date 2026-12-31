@@ -2,6 +2,7 @@
   "name": "lawyerai",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "Analytics of Russian court practice: a quick chat that answers from court decisions and statutes with verbatim quotes, and detailed reports with outcome shares counted by code.",
   "keywords": [
     "legal",

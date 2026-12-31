@@ -74,4 +74,4 @@ After importing the legislation again, `pnpm provisions:relink --j ru` re-links 
 
 This is a research tool, **not legal advice**. Answers may be incomplete or wrong; verify them against the primary sources.
 
-**No licence has been chosen yet**, so no rights to use, modify or distribute the code are granted. Separately from that, the bundled fonts in `src/app/fonts` are under the SIL Open Font License.
+The code is licensed under the [GNU AGPL-3.0](LICENSE): you may use, modify and distribute it. If you distribute a modified version or let people use one over a network (for example as a website), offer them its source code under the same licence. Separately from that, the bundled fonts in `src/app/fonts` are under the SIL Open Font License.
